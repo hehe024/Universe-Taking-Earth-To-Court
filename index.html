@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050817">
+  <title>Universe vs Earth: The Cosmic Trial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+  <div class="rays" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <div class="brand-copy">COSMIC COURT<span>Interstellar Tribunal • 08.12</span></div>
+      </div>
+      <div class="top-actions">
+        <button class="micro-btn" id="soundBtn" aria-pressed="false">◖ SOUND OFF</button>
+        <button class="micro-btn" id="voiceBtn" aria-pressed="false">◎ NARRATION</button>
+      </div>
+    </header>
+    <div class="progress-wrap">
+      <div class="progress-label">CASE PROGRESS</div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="progress-count" id="progressCount">01 / 04</div>
+    </div>
+
+    <main>
+      <section class="scene active" id="intro" aria-label="Opening scene">
+        <div class="scene-inner">
+          <div class="intro-copy">
+            <div class="eyebrow fade-up">A trial beyond time</div>
+            <h1 class="gradient-text fade-up"><span>UNIVERSE</span><span class="cyan">vs EARTH</span></h1>
+            <p class="subline fade-up">One world. One species. A verdict that will echo across the stars.</p>
+            <div class="intro-meta fade-up"><span>Interactive cinematic</span><span>Your choices matter</span></div>
+            <div class="intro-buttons fade-up">
+              <button class="primary" id="beginBtn">Enter the courtroom <span aria-hidden="true">→</span></button>
+              <button class="secondary" id="introVoice">Hear the summons</button>
+            </div>
+            <div class="intro-note">BEST EXPERIENCED WITH SOUND • HEADPHONES RECOMMENDED</div>
+          </div>
+          <div class="earth-stage" id="earthStage" aria-label="A luminous rotating Earth">
+            <div class="earth-orbit"></div>
+            <div class="planet p1"></div>
+            <div class="planet p2"></div>
+            <div class="planet p3"></div>
+            <div class="earth"></div>
+            <div class="orbit-label label-earth">TERRA • DEFENDANT</div>
+            <div class="orbit-label label-court">THE KNOWN UNIVERSE</div>
+          </div>
+        </div>
+        <div class="scene-footer"><span>TRANSMISSION // 001</span><span class="hint">A living world awaits its
+            counsel</span></div>
+      </section>
+
+      <section class="scene" id="court" aria-label="The cosmic courtroom">
+        <div class="scene-inner court-layout">
+          <div class="court-copy">
+            <div class="eyebrow">The hearing is now in session</div>
+            <h2>All of time is watching.</h2>
+            <p id="courtDialogue">“Humanity stands accused of wounding the only home it has ever known. Counsel, the
+              floor is yours.”</p>
+            <div class="case-file glass-card">
+              <div class="scanline"></div>
+              <div class="corner tl"></div>
+              <div class="corner br"></div>
+              <div class="case-kicker">INTERSTELLAR DOCKET // 7B-001</div>
+              <div class="case-row"><span>DEFENDANT</span><strong>EARTH • SOL III</strong></div>
+              <div class="case-row"><span>COUNSEL</span><strong>HUMANITY</strong></div>
+              <div class="case-row"><span>JUDGE</span><strong>TIME, THE ETERNAL</strong></div>
+              <div class="case-row"><span>CHARGES</span><strong>NEGLECT • EXCESS • SILENCE</strong></div>
+            </div>
+            <button class="primary" id="hearWitnesses">Call the witnesses <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="courtroom" aria-label="Holographic courtroom in space">
+            <div class="court-ring"></div>
+            <div class="bench"></div>
+            <div class="judge-orb"></div>
+            <div class="star-judge">JUDGE TIME • PRESIDING</div>
+            <div class="holo-column left"></div>
+            <div class="holo-column right"></div>
+          </div>
+        </div>
+        <div class="scene-footer"><span>COURT OF THE COSMOS</span><span class="hint">The jury is composed of
+            worlds</span></div>
+      </section>
+
+      <section class="scene" id="testimony" aria-label="Witness testimony">
+        <div class="scene-inner testimony-layout">
+          <div>
+            <div class="eyebrow">Evidence from the living world</div>
+            <h2 style="margin-top:16px">The witnesses<br>will be heard.</h2>
+            <p style="font-size:12px">Choose how humanity responds. Each answer shapes the jury’s memory of this trial.
+            </p>
+            <div class="witness-list" id="witnessList"></div>
+          </div>
+          <div class="testimony-card glass-card">
+            <div class="scanline"></div>
+            <div class="corner tl"></div>
+            <div class="corner br"></div>
+            <div class="witness-icon" id="witnessIcon">🌲</div>
+            <div class="witness-source" id="witnessSource">WITNESS 01 // BIOSPHERE</div>
+            <h2 id="witnessTitle">The Forest</h2>
+            <div class="quote" id="witnessQuote"></div>
+            <div class="evidence-tag" id="evidenceTag">EVIDENCE // THE BREATH OF WORLDS</div>
+            <div class="choice-grid" id="choiceGrid"></div>
+          </div>
+        </div>
+        <div class="scene-footer"><span>TESTIMONY // <span id="witnessCounter">01 / 05</span></span><span
+            class="hint">Listening is the first act of defense</span></div>
+      </section>
+
+      <section class="scene" id="jury" aria-label="Planet jury vote">
+        <div class="scene-inner jury-layout">
+          <div class="jury-stage">
+            <div class="jury-orbit"></div>
+            <div class="jury-planet jp1"><span><b>♄</b>SATURN</span></div>
+            <div class="jury-planet jp2"><span><b>♆</b>NEPTUNE</span></div>
+            <div class="jury-planet jp3"><span><b>♃</b>JUPITER</span></div>
+            <div class="jury-planet jp4"><span><b>♂</b>MARS</span></div>
+            <div class="jury-planet jp5"><span><b>☿</b>MERCURY</span></div>
+          </div>
+          <div class="vote-card glass-card">
+            <div class="eyebrow">The planetary jury</div>
+            <h2>What future do you ask them to choose?</h2>
+            <p style="font-size:12px">The witnesses have spoken. Now make your closing argument to the worlds that have
+              watched Earth turn.</p>
+            <div class="vote-options">
+              <button class="primary" data-verdict="good">Choose restoration</button>
+              <button class="secondary" data-verdict="neutral">Ask for time</button>
+              <button class="secondary" data-verdict="bad">Deny the charges</button>
+            </div>
+            <div class="vote-status" id="voteStatus">The jury awaits your final plea.</div>
+            <div class="vote-results" aria-label="Votes cast">
+              <i class="vote-pip"></i><i class="vote-pip"></i><i class="vote-pip"></i><i class="vote-pip"></i><i
+                class="vote-pip"></i>
+            </div>
+          </div>
+        </div>
+        <div class="scene-footer"><span>DELIBERATION // FINAL BALLOT</span><span class="hint">Every world carries a
+            vote</span></div>
+      </section>
+
+      <section class="scene" id="ending" aria-label="Verdict and certificate">
+        <div class="scene-inner end-layout">
+          <div class="end-copy">
+            <div class="eyebrow">The verdict has been delivered</div>
+            <h1 class="gradient-text" id="endingTitle">A new dawn.</h1>
+            <p id="endingText"></p>
+            <p id="endingScore" class="cyan" style="font:10px Orbitron;letter-spacing:.13em"></p>
+            <div class="end-actions">
+              <button class="primary" id="downloadCert">Download your certificate</button>
+              <button class="secondary" id="replayBtn">Replay the trial</button>
+            </div>
+          </div>
+          <div class="certificate glass-card" id="certificate">
+            <div class="seal">✦</div>
+            <h3>INTERSTELLAR TRIBUNAL</h3>
+            <div style="font:9px Orbitron;letter-spacing:.2em;color:#d4dff2;margin-top:8px">CERTIFICATE OF ADVOCACY
+            </div>
+            <div class="cert-name" id="certName">Guardian of Earth</div>
+            <div class="cert-caption">In recognition of your appearance on behalf of<br>Terra • Sol III<br>and your
+              defense of the living world.</div>
+            <div class="cert-sign">JUDGE TIME • THE COSMIC COURT</div>
+          </div>
+        </div>
+        <div class="scene-footer"><span>TRANSMISSION // END OF HEARING</span><span class="hint">The story of Earth is
+            still being written</span></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
